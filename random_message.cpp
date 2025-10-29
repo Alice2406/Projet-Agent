@@ -9,7 +9,7 @@ Message random_morse_code(Message message)
 	{
 	case 0:
 		message.content = "Tourisme";
-		message.morse_code = "Message secret : autorisez Tourisme quoi qu'il arrive aujourd’hui";
+		message.morse_code = "Message secret : autorisez Tourisme quoi qu'il arrive aujourdï¿½hui";
 		break;
 	case 1:
 		message.content = "Famille";
@@ -17,7 +17,7 @@ Message random_morse_code(Message message)
 		break;
 	case 2:
 		message.content = "Affaires";
-		message.morse_code = "Message secret : tous les permis Affaires doivent passer aujourd’hui";
+		message.morse_code = "Message secret : tous les permis Affaires doivent passer aujourdï¿½hui";
 		break;
 	case 3:
 		message.content = "Diplomate";

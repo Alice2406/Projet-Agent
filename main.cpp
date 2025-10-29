@@ -9,15 +9,15 @@ int main()
 	Message message;
 	while (1)
 	{
-		cout << "Jour : " << score.days << endl;
+		cout << endl << "========== Jour : " << score.days << " ==========" << endl << endl;
 		soviet_instructions = get_soviet_instructions(soviet_instructions);
 		print_instructions(soviet_instructions);
 		message = reset_message(message);
 		int i = 0;
 		while (i < 4)
 		{
-			cout << "------------------------" << endl;
-			cout << "Traitement du permis de sejour numero " << i + 1 << endl;
+			cout << "------------------------" << endl << endl;
+			cout << BOLD << "Traitement du permis de sejour numero " << i + 1 << RESET << endl << endl;
 			message = is_there_a_message(soviet_instructions, message);
 			if (message.has_message)
 				print_message(message);
@@ -53,6 +53,3 @@ int main()
 	}
 	return 0;
 }
-
-//gerer les problemes de message 
-//rajouter les codes morses 

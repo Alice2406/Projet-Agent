@@ -53,7 +53,7 @@ string random_tourism_reason()
 		return "Participation a un echange culturel ou artistique.";
 		break;
 	case 10:
-		return "Tourisme ideologique (visite d'usines, de kolkhozes, de musees révolutionnaires).";
+		return "Tourisme ideologique (visite d'usines, de kolkhozes, de musees rï¿½volutionnaires).";
 		break;
 	case 11:
 		return "Voyage commemoratif sur des sites de la Seconde Guerre mondiale.";
@@ -99,7 +99,7 @@ string random_family_reason()
 		return "Reunion avec des proches deplaces pendant la guerre.";
 		break;
 	case 6:
-		return "Installation aupres d'un frere ou d’une soeur employe dans une institution d'Etat.";
+		return "Installation aupres d'un frere ou dï¿½une soeur employe dans une institution d'Etat.";
 		break;
 	case 7:
 		return "Retour d'un citoyen sovietique expatrie avec sa famille etrangere.";
@@ -215,7 +215,7 @@ string random_diplomat_reason()
 		return "Supervision de projets d'aide technique ou educative.";
 		break;
 	case 11:
-		return "Delegation officielle pour une visite d’Etat.";
+		return "Delegation officielle pour une visite dï¿½Etat.";
 		break;
 	case 12:
 		return "Personnel d'ambassade ou de mission permanente.";

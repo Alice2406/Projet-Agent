@@ -3,42 +3,44 @@
 void	game_start()
 {
     cout << endl << RED << "          +---------------------------------+" << endl << "          | " << YELLOW << "* x" << RED << "                             | " << endl << "          | Soviet Agent ++ Premium Edition | " << endl << "          |                                 |" << endl << "          +---------------------------------+" << RESET << endl << endl;
-	cout << "Bienvenue, agent. Votre mission est d'infiltrer l'Union sovietique." << endl;
+	cout << CYAN << "                 Bienvenue, Agent X." << endl;
+	cout << "Votre mission est d'infiltrer l'Union sovietique." << endl;
 	cout << "Votre mission sera d'examiner et de decider des permis de sejour sur le territoire sovietique." << endl;
 	cout << "Assurez-vous de prendre en compte les raisons de chaque demande de permis." << endl;
 	cout << "Vous devrez gerer vos scores avec soin pour reussir." << endl;
-	cout << "Bon Courage!" << endl;
+	cout << "                    Bon Courage!" << RESET << endl;
+	cout << endl;
 }
 
 void	print_permit(Permit permit)
 {
-	cout << "Nom du citoyen : " << permit.citizen_name << endl;
-	cout << "Groupe de permis : " << permit.group_permit << endl;
-	cout << "Raison du permis : " << permit.reason_permit << endl;
+	cout << "Nom du citoyen : " << MAGENTA << permit.citizen_name << RESET << endl;
+	cout << "Groupe de permis : " << MAGENTA << permit.group_permit << RESET << endl;
+	cout << "Raison du permis : " << MAGENTA << permit.reason_permit << RESET << endl << endl;
 }
 
 void print_instructions(Instruction_Soviets instructions)
 {
-	cout << "Instructions des Sovietiques pour les permis de sejour :" << endl;
-	cout << "Tourisme : " << (instructions.tourism ? "Autorise" : "Interdit") << endl;
-	cout << "Famille : " << (instructions.family ? "Autorise" : "Interdit") << endl;
-	cout << "Affaires : " << (instructions.business ? "Autorise" : "Interdit") << endl;
-	cout << "Diplomate : " << (instructions.diplomat ? "Autorise" : "Interdit") << endl;
+	cout << YELLOW << "Instructions des Sovietiques pour les permis de sejour :" << RESET << endl << endl;
+	cout << "Tourisme : " << (instructions.tourism ? GREEN "Autorise" RESET : RED "Interdit" RESET) << endl;
+	cout << "Famille : " << (instructions.family ? GREEN "Autorise" RESET : RED "Interdit" RESET) << endl;
+	cout << "Affaires : " << (instructions.business ? GREEN "Autorise" RESET : RED "Interdit" RESET) << endl;
+	cout << "Diplomate : " << (instructions.diplomat ? GREEN "Autorise" RESET : RED "Interdit" RESET) << endl << endl;
 }
 void	print_score(Score score)
 {
-	cout << "Score Soviet : " << score.soviets_score << endl;
+	cout << CYAN << "Score Soviet : " << score.soviets_score << RESET << endl;
 }
 
 void	goulag_or_safe(Score score)
 {
 	srand(time(0));
-	cout << "Les sovietiques menent l'enquete" << endl;
+	cout << endl << YELLOW << BOLD << "Les sovietiques menent l'enquete" << RESET << endl << endl;
 	int nb = rand() % 20;
 	if (nb + score.france_score >= 14)
-		cout << "Tu es sauve" << endl;
+		cout << GREEN << "Tu es sauve" << endl;
 	else
-		cout << "C'est le goulag" << endl;
+		cout << RED << "GOULAG" << endl;
 }
 
 string morse_code(char x)
@@ -178,8 +180,13 @@ void	print_message(Message message)
     int i = 0;
     while (message.content[i])
     {
+		if (i % 2 == 0)
+			cout << CYAN;
+		else
+			cout << MAGENTA;
         cout << morse_code(message.content[i]);
         i++;
+		cout << RESET;
     }
-    cout << endl << message.morse_code << endl;
+    cout << endl << CYAN << message.morse_code << RESET << endl;
 }

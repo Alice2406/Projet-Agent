@@ -1,6 +1,11 @@
 #include <iostream>
 #include <string>
 
+#include "Score.h"
+#include "Instruction_Soviets.h"
+#include "Permit.h"
+#include "Message.h"
+
 using namespace std;
 
 #define RESET   "\033[0m"
@@ -14,37 +19,6 @@ using namespace std;
 #define BOLD    "\033[1m"
 #define GRAY    "\033[90m"
 #define BG_RED  "\033[41m"
-
-class Score {
-public:
-	int soviets_score = 0;
-	int france_score = 0;
-	int score_needed = 6;
-	int days = 1;
-};
-
-class Permit {
-public:
-	string citizen_name;
-	string reason_permit;
-	string group_permit;
-	bool is_approved;
-};
-
-class Instruction_Soviets {
-public:
-	bool tourism = 0;
-	bool family = 0;
-	bool business = 0;
-	bool diplomat = 0;
-};
-
-class Message {
-public:
-	string morse_code;
-	bool has_message;
-	string content;
-};
 
 Permit	generate_random_permit();
 void	print_permit(Permit permit);
