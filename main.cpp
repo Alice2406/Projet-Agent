@@ -4,34 +4,55 @@ int main()
 {
 	game_start();
 	Score	score;
-	string message_received;
-	Instruction_Soviets	soviet_instructions;
-	int decison;
-	cout << "Jour : " << score.days << endl;
-	soviet_instructions = get_soviet_instructions(soviet_instructions);
-	print_instructions(soviet_instructions);
-	int i = 0;
-	while (i < 4)
+	int decision;
+	Instruction_Soviets soviet_instructions;
+	Message message;
+	while (1)
 	{
-		cout << "------------------------" << endl;
-		cout << "Traitement du permis de sejour numero " << i + 1 << endl;
-		message_received = is_there_a_message(soviet_instructions);
-		if (message_received != "")
-			cout << message_received << endl;
-		Permit	permit = generate_random_permit();
-		print_permit(permit);
-		cout << "Valider le permis de sejour ? (1 = Oui, 0 = Non) : ";
-		cin >> decison;// a proteger contre les mauvaises saisies
-		if (decison == 1)
-			permit.is_approved = true;
-		else
-			permit.is_approved = false;
-		i++;
+		cout << "Jour : " << score.days << endl;
+		soviet_instructions = get_soviet_instructions(soviet_instructions);
+		print_instructions(soviet_instructions);
+		message = reset_message(message);
+		int i = 0;
+		while (i < 4)
+		{
+			cout << "------------------------" << endl;
+			cout << "Traitement du permis de sejour numero " << i + 1 << endl;
+			message = is_there_a_message(soviet_instructions, message);
+			if (message.has_message)
+				print_message(message);
+			Permit	permit = generate_random_permit();
+			print_permit(permit);
+			while (1)
+			{
+				cout << "Valider le permis de sejour ? (1 = Oui, 0 = Non) : ";
+				cin >> decision;
+				if (cin.fail() || decision < 0 || decision > 1) {
+					cin.clear();
+					cin.ignore(10000, '\n');
+				}
+				else
+					break;
+			}
+			if (decision == 1)
+				permit.is_approved = true;
+			else
+				permit.is_approved = false;
+			score = update_score(score, soviet_instructions, permit, message);
+			print_score(score);
+			i++;
+		}
+		if (score.soviets_score < score.score_needed)
+		{
+			goulag_or_safe(score);
+			return 0;
+		}
+		score.soviets_score = 0;
+		score.days++;
+		score.score_needed++;
 	}
-	score.days++;
-	score.score_needed++;
 	return 0;
 }
 
-//calcul des scores
-//check des conditions de victoire / defaite
+//gerer les problemes de message 
+//rajouter les codes morses 

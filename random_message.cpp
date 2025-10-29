@@ -128,37 +128,43 @@ Message random_morse_code(Message message)
 		message.morse_code = "Message secret : Tourisme en priorite ce jour";
 		break;
 	default:
-		message.morse_code = "... --- ..."; // SOS
+		message.morse_code = "... --- ...";
 		break;
 	}
 	return (message);
 }
 
-string	is_there_a_message(Instruction_Soviets instructions)
+Message reset_message(Message message)
+{
+	message.content = "";
+	message.has_message = false;
+	message.morse_code = "";
+	return (message);
+}
+
+Message	is_there_a_message(Instruction_Soviets instructions, Message message)
 {
 	srand(time(0));
-	Message	message;
 	int	nb = rand() % 100;
 	if (nb < 40)
 	{
-		cout << "... --- ..." << endl;
 		message.has_message = true;
 		message = random_morse_code(message);
 		while (1)
 		{
 			if (message.content == "Tourisme" && instructions.tourism == false)
-				return (message.morse_code);
+				return message;
 			else if (message.content == "Famille" && instructions.family == false)
-				return (message.morse_code);
+				return message;
 			else if (message.content == "Affaires" && instructions.business == false)
-				return (message.morse_code);
+				return message;
 			else if (message.content == "Diplomate" && instructions.diplomat == false)
-				return (message.morse_code);
+				return message;
 			else
 				message = random_morse_code(message);
 		}
 	}
 	else
 		message.has_message = false;
-	return "";
+	return message;
 }

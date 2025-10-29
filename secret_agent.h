@@ -17,8 +17,8 @@ using namespace std;
 
 class Score {
 public:
-	int soviets_score;
-	int france_score;
+	int soviets_score = 0;
+	int france_score = 0;
 	int score_needed = 6;
 	int days = 1;
 };
@@ -51,4 +51,9 @@ void	print_permit(Permit permit);
 Instruction_Soviets	get_soviet_instructions(Instruction_Soviets instructions);
 void print_instructions(Instruction_Soviets instructions);
 void	game_start();
-string	is_there_a_message(Instruction_Soviets instructions);
+Message	is_there_a_message(Instruction_Soviets instructions, Message message);
+Score update_score(Score score, Instruction_Soviets instructions, Permit permit, Message message);
+void	print_score(Score score);
+Message reset_message(Message message);
+void	goulag_or_safe(Score score);
+void	print_message(Message message);

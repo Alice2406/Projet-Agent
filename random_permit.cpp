@@ -313,13 +313,13 @@ string generate_random_name()
 		return "Evelyn Clark";
 		break;
 	case 20:
-		return "Ryan Rodriguez";
+		return "Ryan Renold";
 		break;
 	case 21:
-		return "Abigail Lewis";
+		return "Lewis Hamilton";
 		break;
 	case 22:
-		return "Nathan Walker";
+		return "Paul Pogba";
 		break;
 	case 23:
 		return "Ella Hall";
@@ -340,7 +340,7 @@ string generate_random_name()
 		return "Jacob Scott";
 		break;
 	case 29:
-		return "Zoe Green";
+		return "Zoe Renault";
 		break;
 	case 30:
 		return "Aisha Khan";
@@ -385,7 +385,7 @@ string generate_random_name()
 		return "Chloe Martin";
 		break;
 	case 44:
-		return "Liam Wilson";
+		return "Liam Lawson";
 		break;
 	case 45:
 		return "Hugo Lefevre";
@@ -400,7 +400,7 @@ string generate_random_name()
 		return "Julia Moretti";
 		break;
 	case 49:
-		return "Lina Muller";
+		return "Lino Muller";
 		break;
 	case 50:
 		return "Elias Nassar";
@@ -460,7 +460,7 @@ string generate_random_name()
 		return "Mei Lin";
 		break;
 	case 69:
-		return "Antoine Rousseau";
+		return "Antoine Massy";
 		break;
 	case 70:
 		return "Maria Santos";
